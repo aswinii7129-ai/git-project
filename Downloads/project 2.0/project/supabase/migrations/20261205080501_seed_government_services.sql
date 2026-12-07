@@ -1,0 +1,110 @@
+/*
+# Seed sample government service data
+
+1. Purpose
+- Inserts sample/demo government service entries into `government_services` for the initial demo.
+- ALL rows are inserted with `verified = false`, meaning SAMPLE / UNVERIFIED information.
+- Rows are referenced by their stable `slug`, so re-running or rebuilding the database is safe (idempotent).
+
+2. Tables modified
+- `government_services`: inserts ~12 sample rows across categories: education, healthcare, housing, jobs, documents.
+
+3. Security
+- No policy changes; rows inherit the existing public-read policy.
+
+4. Notes
+- Sample content must never be presented as official or current in the UI.
+*/
+
+INSERT INTO government_services (slug, title, category, summary, who_it_helps, steps, required_documents, official_url, agency, verified) VALUES
+('sample-renew-id-card', 'Renew a State ID Card', 'documents',
+ 'Sample entry: How to renew a state identification card by mail or at a local office, including fees and processing times.',
+ ARRAY['Residents with an expiring or expired state ID','People who no longer drive'],
+ ARRAY['Check your eligibility on the official DMV page','Gather proof of identity and residency','Submit a renewal application online or by mail','Pay the renewal fee'],
+ ARRAY['Current or expired state ID','Proof of address (utility bill or lease)','Payment for the fee'],
+ 'https://www.usa.gov/identification-card', 'Sample agency reference: State DMV', false),
+('sample-apply-passport', 'Apply for a U.S. Passport', 'documents',
+ 'Sample entry: First-time passport application steps, including where to apply and what documents are needed.',
+ ARRAY['First-time applicants','People whose passport expired more than 15 years ago'],
+ ARRAY['Complete Form DS-11','Apply in person at an accepted facility','Provide proof of citizenship and ID','Pay application and processing fees'],
+ ARRAY['Proof of citizenship (birth certificate)','Photo ID','Passport photo','Payment'],
+ 'https://travel.state.gov', 'Sample agency reference: U.S. Department of State', false),
+('sample-renew-drivers-license', 'Renew a Driver''s License', 'documents',
+ 'Sample entry: Renewing a driver''s license online or in person, including when early renewal is allowed.',
+ ARRAY['Licensed drivers with an expiring license'],
+ ARRAY['Check your renewal window','Complete the renewal form','Pay the fee','Receive the new license by mail'],
+ ARRAY['Current driver''s license','Proof of address if it changed'],
+ 'https://www.usa.gov/driver-license', 'Sample agency reference: State DMV', false),
+('sample-renew-health-coverage', 'Renew or Apply for Health Coverage', 'healthcare',
+ 'Sample entry: Applying for or renewing public health coverage through the marketplace or state program.',
+ ARRAY['Individuals and families without coverage','People whose income changed recently'],
+ ARRAY['Create or sign in to your marketplace account','Complete the application with household and income details','Review available plans and eligibility notices','Select a plan or confirm renewal'],
+ ARRAY['Income information','Social Security numbers for applicants','Immigration documents if applicable'],
+ 'https://www.healthcare.gov', 'Sample agency reference: CMS / Marketplace', false),
+('sample-find-community-clinic', 'Find a Community Health Clinic', 'healthcare',
+ 'Sample entry: Locating federally funded community health centers that offer care on a sliding fee scale.',
+ ARRAY['Uninsured or underinsured residents','People seeking low-cost primary care'],
+ ARRAY['Search the official clinic finder','Contact the clinic to confirm hours and services','Bring any medical records and current medications'],
+ ARRAY['Photo ID if available','List of current medications'],
+ 'https://findahealthcenter.hrsa.gov', 'Sample agency reference: HRSA', false),
+('sample-vaccination-records', 'Get Vaccination Records', 'healthcare',
+ 'Sample entry: Requesting copies of your or your child''s immunization records from state registries.',
+ ARRAY['People needing proof of vaccination','Parents and guardians'],
+ ARRAY['Identify your state immunization registry','Submit a records request online or by phone','Request records from past providers if not in the registry'],
+ ARRAY['Name and date of birth','Any past provider information'],
+ 'https://www.cdc.gov/vaccines/parents/records.html', 'Sample agency reference: CDC / State registry', false),
+('sample-apply-fafsa', 'Apply for Federal Student Aid (FAFSA)', 'education',
+ 'Sample entry: Filling out the Free Application for Federal Student Aid to access grants, loans, and work-study.',
+ ARRAY['Current and incoming college students','Parents of students'],
+ ARRAY['Create an FSA ID','Gather tax and income documents','Complete the FAFSA form online','Review your Student Aid Report'],
+ ARRAY['Social Security number','Tax returns and income records','Records of untaxed income'],
+ 'https://studentaid.gov', 'Sample agency reference: Federal Student Aid', false),
+('sample-adult-education', 'Find Adult Education and GED Programs', 'education',
+ 'Sample entry: Locating free adult literacy, high school equivalency, and English language classes.',
+ ARRAY['Adults seeking a high school equivalency','English language learners'],
+ ARRAY['Search your state''s adult education directory','Contact a local program to register','Take a placement assessment if asked'],
+ ARRAY['Photo ID','Proof of residency in some programs'],
+ 'https://www.ed.gov', 'Sample agency reference: State adult education office', false),
+('sample-school-meal-programs', 'School Meal and Nutrition Programs', 'education',
+ 'Sample entry: Applying for free or reduced-price school meals and summer food programs for children.',
+ ARRAY['Families with school-age children','Households with limited income'],
+ ARRAY['Ask your school district for the application','Provide household size and income details','Apply any time during the school year'],
+ ARRAY['Household income information','Names and ages of children'],
+ 'https://www.fns.usda.gov', 'Sample agency reference: USDA Food and Nutrition Service', false),
+('sample-rental-assistance', 'Apply for Rental Assistance', 'housing',
+ 'Sample entry: Overview of housing choice voucher and emergency rental assistance programs and how waiting lists work.',
+ ARRAY['Renters with low income','Households facing eviction or housing instability'],
+ ARRAY['Contact your local public housing agency','Join the waiting list when open','Provide household and income details','Respond quickly to agency requests'],
+ ARRAY['Proof of income','Identification for household members','Rental history'],
+ 'https://www.hud.gov', 'Sample agency reference: HUD / Local housing agency', false),
+('sample-utility-help', 'Energy and Utility Bill Assistance (LIHEAP)', 'housing',
+ 'Sample entry: The Low Income Home Energy Assistance Program helps with heating and cooling bills.',
+ ARRAY['Households with high energy costs','Families with young children or seniors'],
+ ARRAY['Find your local LIHEAP provider','Gather income and utility bill documents','Apply during the open season','Follow up on your application status'],
+ ARRAY['Recent utility bills','Proof of household income','Photo ID'],
+ 'https://www.acf.hhs.gov/ocs/programs/liheap', 'Sample agency reference: Office of Community Services', false),
+('sample-tenant-rights', 'Understand Tenant Rights and Eviction Help', 'housing',
+ 'Sample entry: Where to find state tenant rights guides and free or low-cost legal help for eviction cases.',
+ ARRAY['Renters facing eviction','Tenants with repair or habitability disputes'],
+ ARRAY['Read your state''s tenant rights guide','Contact a local legal aid office','Gather your lease and payment records','Attend all scheduled court dates'],
+ ARRAY['Lease agreement','Rent payment records','Landlord communications'],
+ 'https://www.usa.gov/tenant-rights', 'Sample agency reference: USA.gov / Legal aid', false),
+('sample-find-job-center', 'Find a Job Center (American Job Centers)', 'jobs',
+ 'Sample entry: Free job search help, resume workshops, and training referrals at local American Job Centers.',
+ ARRAY['Job seekers','People changing careers'],
+ ARRAY['Use the official center locator','Visit or call a center to register','Meet with a career counselor','Join workshops or training programs'],
+ ARRAY['Photo ID','Resume if available'],
+ 'https://www.careeronestop.org', 'Sample agency reference: DOL / CareerOneStop', false),
+('sample-file-unemployment', 'File for Unemployment Benefits', 'jobs',
+ 'Sample entry: How unemployment insurance claims generally work and where to file in your state.',
+ ARRAY['Workers who lost a job through no fault of their own'],
+ ARRAY['File a claim with your state unemployment office','Provide work and wage history','Certify weekly or biweekly','Report any work and earnings'],
+ ARRAY['Social Security number','Work history for the past 18 months','Bank details for direct deposit'],
+ 'https://www.usa.gov/unemployment', 'Sample agency reference: State workforce agency', false),
+('sample-job-training-programs', 'Register for Workforce Training Programs', 'jobs',
+ 'Sample entry: Free and subsidized training programs through workforce development boards, including for workers displaced from their jobs.',
+ ARRAY['Dislocated workers','Young adults entering the workforce'],
+ ARRAY['Contact your local workforce development board','Complete an eligibility interview','Choose an approved training provider','Enroll with program staff support'],
+ ARRAY['Proof of age and residency','Income or layoff documentation'],
+ 'https://www.dol.gov', 'Sample agency reference: U.S. Department of Labor', false)
+ON CONFLICT (slug) DO NOTHING;

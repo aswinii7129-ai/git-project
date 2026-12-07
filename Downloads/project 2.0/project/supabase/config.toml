@@ -1,0 +1,4 @@
+project_id = "civicassist"
+
+[functions.assistant]
+verify_jwt = false
